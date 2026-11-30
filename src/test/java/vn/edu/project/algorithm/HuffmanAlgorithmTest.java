@@ -78,8 +78,8 @@ class HuffmanAlgorithmTest {
 
     @Test
     void rejectsDuplicateSymbolsInMetadata() throws IOException {
-        // Preorder leaves 0x41 and 0x41: 0 | 1 01000001 | 1 01000001.
-        byte[] malformedMetadata = new byte[]{0x50, 0x50, 0x40};
+        // Preorder: 0 | leaf 0x41 | leaf 0x41 (18 meaningful bits).
+        byte[] malformedMetadata = new byte[]{0x50, 0x68, 0x20};
         assertThrows(IOException.class, () -> decoder.decode(
                 malformedMetadata, new byte[]{0}, 1, 1));
     }
