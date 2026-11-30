@@ -63,7 +63,7 @@ class BitWriterTest {
         writer.writeBits(0x002, 12);
         writer.finish();
 
-        assertArrayEquals(new byte[]{0x00, 0x10, 0x00, 0x20}, output.toByteArray());
+        assertArrayEquals(new byte[]{0x00, 0x10, 0x02}, output.toByteArray());
         assertEquals(24, writer.getBitCount());
     }
 

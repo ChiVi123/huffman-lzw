@@ -47,7 +47,7 @@ class BitReaderTest {
     @Test
     void readsConsecutiveTwelveBitCodesWithoutAlignment() throws IOException {
         BitReader reader = new BitReader(
-                new ByteArrayInputStream(new byte[]{0x00, 0x10, 0x00, 0x20}), 24);
+                new ByteArrayInputStream(new byte[]{0x00, 0x10, 0x02}), 24);
 
         assertEquals(1, reader.readBits(12));
         assertEquals(2, reader.readBits(12));
