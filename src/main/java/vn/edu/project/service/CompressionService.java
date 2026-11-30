@@ -17,12 +17,16 @@ public class CompressionService {
         if (input == null || output == null || algorithm == null) {
             throw new NullPointerException("input, output and algorithm must not be null");
         }
-        if (!"HUFFMAN".equals(algorithm.trim().toUpperCase(Locale.ROOT))) {
-            throw new IOException("Only Huffman compression is available at this stage");
-        }
-
+        String normalized = algorithm.trim().toUpperCase(Locale.ROOT);
         byte[] original = Files.readAllBytes(input);
-        byte[] compressed = codec.encodeHuffman(original);
+        byte[] compressed;
+        if ("HUFFMAN".equals(normalized)) {
+            compressed = codec.encodeHuffman(original);
+        } else if ("LZW".equals(normalized)) {
+            compressed = codec.encodeLzw(original);
+        } else {
+            throw new IOException("Unsupported compression algorithm: " + algorithm);
+        }
         writeAfterSuccess(output, compressed);
     }
 
@@ -31,7 +35,6 @@ public class CompressionService {
             throw new NullPointerException("input and output must not be null");
         }
         byte[] container = Files.readAllBytes(input);
-        // Decode, validate exact lengths and CRC before creating/replacing output.
         byte[] original = codec.decode(container);
         writeAfterSuccess(output, original);
     }
