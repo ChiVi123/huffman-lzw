@@ -5,7 +5,7 @@ Phân lớp theo trách nhiệm; thuật toán không phụ thuộc Swing, files
 
 ## 2. Các lớp logic
 - `algorithm`: `CompressionAlgorithm`, `HuffmanAlgorithm`, `LzwAlgorithm`.
-- `codec`: `BitInput`, `BitOutput`, `CompressedFileHeader`, bộ đọc/ghi định dạng.
+- `codec`: `BitReader`, `BitWriter`, `CompressedFileHeader`, bộ đọc/ghi định dạng.
 - `service`: `CompressionService`, điều phối I/O và đo thời gian.
 - `model`: `CompressionResult`, `AlgorithmType`, cấu hình và thống kê.
 - `benchmark`: chạy lặp, tổng hợp median/mean và xuất CSV.
