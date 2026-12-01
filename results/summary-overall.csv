@@ -1,0 +1,3 @@
+algorithm,sample_count,mean_compression_ratio,mean_space_saving_percent,mean_avg_compress_ms,mean_avg_decompress_ms
+HUFFMAN,15,0.613866,38.613371,32.688143,29.097642
+LZW,15,0.412850,58.715029,46.452012,19.707508
