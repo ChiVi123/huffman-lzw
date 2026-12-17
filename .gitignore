@@ -4,5 +4,7 @@ target/
 *.iml
 .DS_Store
 *.class
-# Benchmark generated data
-data/benchmark/*.dat
+
+# Generated GUI test outputs
+data/gui-test/*.hlc
+data/gui-test/*restored*
