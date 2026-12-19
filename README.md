@@ -272,15 +272,58 @@ Báo cáo phân tích chi tiết: `results/benchmark-analysis.md`.
 
 ## 12. Chạy giao diện
 
-Điểm vào giao diện Swing:
+Dự án sử dụng Java Swing để cung cấp giao diện thao tác nén, giải nén và trực quan hóa thuật toán Huffman, LZW.
 
-```text
-vn.edu.project.ui.Main
+### 12.1. Khởi chạy
+
+Biên dịch và kiểm thử dự án:
+
+```bash
+mvn clean test
 ```
 
-Có thể chạy lớp `Main` từ IDE sau khi biên dịch dự án.
+Khởi chạy ứng dụng:
 
-**Trạng thái hiện tại:** giao diện Swing mới là khung mẫu, chưa tích hợp các thao tác nén và giải nén hoàn chỉnh. Việc hiển thị cửa sổ cần môi trường hỗ trợ GUI; khi chạy trong Docker cần cấu hình GUI forwarding.
+```bash
+mvn exec:java -Dexec.mainClass="vn.edu.project.ui.Main"
+```
+
+Điểm vào ứng dụng: `vn.edu.project.ui.Main`.
+
+Ứng dụng cần môi trường hỗ trợ hiển thị giao diện đồ họa. Khi chạy trong Docker hoặc Dev Container, cần cấu hình GUI forwarding.
+
+### 12.2. Chức năng giao diện
+
+**Tab Nén / Giải nén**
+
+- Chọn tệp đầu vào.
+- Chọn thuật toán Huffman hoặc LZW.
+- Thực hiện nén và lựa chọn vị trí lưu tệp kết quả.
+- Thực hiện giải nén tệp đã được đóng gói.
+- Hiển thị dung lượng đầu vào, dung lượng đầu ra, tỷ lệ kích thước và thời gian xử lý.
+- Thực hiện tác vụ nền để tránh làm treo giao diện.
+
+**Tab Trực quan thuật toán**
+
+Gồm hai khu vực mô phỏng:
+
+- **Huffman:** hiển thị tần suất xuất hiện của các byte, quá trình hợp nhất các nút để xây dựng cây Huffman, cây mã hóa và bảng mã. Hỗ trợ chuyển bước, quay lại, đặt lại và chạy tự động.
+- **LZW:** hiển thị quá trình xử lý dữ liệu, mã được phát ra, các mục từ điển được tạo và trạng thái từ điển. Hỗ trợ chuyển bước, quay lại, đặt lại và chạy tự động.
+
+Dữ liệu đầu vào của phần trực quan có thể được nhập dưới dạng văn bản hoặc đọc từ tệp. Việc đọc tệp theo byte cho phép kiểm thử cả dữ liệu nhị phân.
+
+### 12.3. Cấu trúc mã nguồn giao diện
+
+- `ui/Main.java`: điểm vào ứng dụng.
+- `ui/MainFrame.java`: cửa sổ chính và các tab chức năng.
+- `ui/CompressionPanel.java`: giao diện nén và giải nén.
+- `ui/visualization/VisualizationPanel.java`: tổ chức các tab trực quan.
+- `ui/visualization/HuffmanVisualizationPanel.java`: mô phỏng Huffman.
+- `ui/visualization/HuffmanTreePanel.java`: hiển thị cây Huffman.
+- `ui/visualization/LzwVisualizationPanel.java`: mô phỏng LZW.
+- `ui/visualization/LzwDictionaryPanel.java`: hiển thị từ điển LZW.
+
+Các lớp trace trong package `visualization/` chịu trách nhiệm ghi nhận trạng thái từng bước của thuật toán, tách biệt với phần hiển thị Swing.
 
 ## 13. Trạng thái dự án
 
@@ -295,12 +338,17 @@ Các hạng mục đã triển khai:
 - Tổng hợp kết quả theo nhóm dữ liệu, kích thước và toàn bộ bộ dữ liệu.
 - Tạo bốn biểu đồ so sánh.
 - Viết báo cáo phân tích thực nghiệm.
+- Xây dựng giao diện Swing hỗ trợ nén và giải nén.
+- Xây dựng giao diện trực quan quá trình thực hiện Huffman và LZW.
+- Kiểm thử mô phỏng với dữ liệu văn bản, dữ liệu biên
+  và tệp nhị phân chứa đủ 256 giá trị byte.
 
 Các hạng mục cần tiếp tục hoàn thiện:
 
-- Phát triển giao diện Swing để thao tác nén và giải nén.
-- Hoàn thiện trình diễn trực quan hoạt động của thuật toán.
-- Bổ sung tài liệu chuyên đề, phân tích lý thuyết và đánh giá ứng dụng thực tế.
+- Hoàn thiện tài liệu chuyên đề.
+- Bổ sung phân tích lý thuyết, giả mã và độ phức tạp thuật toán.
+- Đánh giá tính đúng đắn, ưu nhược điểm và ứng dụng thực tế.
+- Hoàn thiện báo cáo và hình ảnh minh họa kết quả thực nghiệm.
 
 ## 14. Tài liệu liên quan
 
